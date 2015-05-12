@@ -149,11 +149,4 @@ Widget<int&> w; //int&로 인스턴싱
 
 이때 ```RvalueRefToT``` 타입은 ```T&&```형태가 되어야 하는데 들어온 T가 ```int&```이므로 ``RvalueRefTOT``는 reference collapsing에 의하여 ``int``가 된다.
 
-마지막 경우는 decltype을 썻을 때에 발생한다. 동작 방식은 똑같다. 예시 하나 던져주고 이 장을 마무리하겠다.
-```c++
-template<typename T>
-decltype(T)& SomeFunc(T param);
-
-int& x;
-SomeFunc(x); //int& & SomeFunc(int& param); => int& SomeFunc(int& parma);
-```
+마지막 경우는 decltype에서 참조의 참조가 발생했을 때 적용된다. 동작 방식은 똑같으니 에제는 여러분에 상상에 맡긴다.^^
