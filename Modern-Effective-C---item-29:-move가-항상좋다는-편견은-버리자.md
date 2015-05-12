@@ -20,7 +20,17 @@ auto vw2 = std::move(vw1);
 //move 연산을 진행하면 그냥 vector의 저장 힙의 주소만 swap해준다.
 ```
 
-하지만 std::array의 경우 그러한 힙 영역에 대한 포인터가 없다! 왜냐하면 std::array의 원소들은 std::array 객체 자체에 저장되기 때문이다. 그렇다면 std::array의 move 동작은 저장된 원소들 하나하나를 move하는 작업이 필요하다. 원소의 타입이 copy보다 효율좋은 move를 제공한다면 이런 동작자체도 분명 더 효과적이겠지만, 그렇지 않다면, move의 효율은 copy에 비해 좋을 것이 없다. 만약 move를 제공한다고 해도 time complexity로 보면 원소개수만큼 연산을 해야하므로 그리 효과적이라고 볼수는 없다. 
+하지만 std::array의 경우 그러한 힙 영역에 대한 포인터가 없다! 왜냐하면 std::array의 원소들은 std::array 객체 자체에 저장되기 때문이다. 그렇다면 std::array의 move 동작은 저장된 원소들 하나하나를 move하는 작업이 필요하다. 
+
+```c++
+std::array<Widget, 1000> aw1; 
+//Widget을 aw1에 마구 push
+//vw1은 자신이 가진 공간에 데이터를 축적
+auto aw2 = std::move(aw1);
+//move 연산을 진행하면 각 데이터를 순회하면서 move연산 수행
+```
+
+원소의 타입이 copy보다 효율좋은 move를 제공한다면 이런 동작자체도 분명 더 효과적이겠지만, 그렇지 않다면, move의 효율은 copy에 비해 좋을 것이 없다. 만약 move를 제공한다고 해도 time complexity로 보면 원소개수만큼 연산을 해야하므로 그리 효과적이라고 볼수는 없다. 
 
 ### std::string 에서의 move
 
